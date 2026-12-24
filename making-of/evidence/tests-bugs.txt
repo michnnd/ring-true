@@ -1,0 +1,25 @@
+# Subtest: a bell poured again from the board leads back to the last peal, even after a reload
+ok 1 - a bell poured again from the board leads back to the last peal, even after a reload
+# Subtest: the first ringing starts with a click anywhere, or any key
+ok 2 - the first ringing starts with a click anywhere, or any key
+# Subtest: pausing the last peal does not lose the drone
+ok 3 - pausing the last peal does not lose the drone
+# Subtest: a reload in the middle of the lathe keeps the cuts
+ok 4 - a reload in the middle of the lathe keeps the cuts
+# Subtest: the advice changes the moment a cut goes too far
+ok 5 - the advice changes the moment a cut goes too far
+# Subtest: “Hear the first one” rings the bell and goes straight to the lathe
+ok 6 - “Hear the first one” rings the bell and goes straight to the lathe
+# Subtest: as poured and as you left it: each plays its own bell, after a bell and on the board
+ok 7 - as poured and as you left it: each plays its own bell, after a bell and on the board
+# Subtest: a click on the picture does not cut a comparison short, and starts the ringing once it is over
+ok 8 - a click on the picture does not cut a comparison short, and starts the ringing once it is over
+# Subtest: late speakers: four pulls are carried into the next ringing, which corrects itself early; loose pulls change nothing
+ok 9 - late speakers: four pulls are carried into the next ringing, which corrects itself early; loose pulls change nothing
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

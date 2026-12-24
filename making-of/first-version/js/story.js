@@ -1,0 +1,45 @@
+/* Ring True: every word of story in one place. */
+(function (G) {
+  'use strict';
+  const RT = G.RT = G.RT || {};
+  RT.STORY = {
+    names: ['', 'Treble', 'Second', 'Third', 'Fourth', 'Fifth', 'Tenor'],
+    intro: [
+      'In 1811 the village of Cold Hythe sold five of its six bells to pay for a sea wall.',
+      'The wall held.',
+      'The sixth bell was too wide for the stairs, so it stayed. This is it.',
+      'Now there are five new ones. None of them is right yet, and you have the lathe.',
+    ],
+    bells: [null,
+      { card: ['The school paid for this one in coins. It took six years, so the children who began it have left.', 'It rings first. Anyone late will hear this one.'],
+        good: 'The school let out early and nobody went home.',
+        bad: 'The children say the treble sounds like a dropped pan. They are proud of it.' },
+      { card: ['There is a trawler’s propeller in this one. Ines Garrow gave it when she sold the boat.', 'She wants to be able to pick it out from the harbour.'],
+        good: 'Ines Garrow picked out the second from the harbour, twice.',
+        bad: 'Ines Garrow picked out the second at once. It was the sour one.' },
+      { card: ['It was poured in a frost and one ring came out too low. Metal can’t be put back.', 'Tom Ferrar the baker paid for it. He sleeps in the afternoon and asks that you don’t ring then.'],
+        good: 'Tom Ferrar stayed up for it.',
+        bad: 'Tom Ferrar shut his window, then opened it again.' },
+      { card: ['The wind has the power lines down. You turn the lathe by hand, and see the bell only while it sounds.', 'It is for Strand Row, which stood on the wrong side of the wall. The eleven house numbers are cast inside.'],
+        good: 'The fourth carried a long way out, over the water where Strand Row was.',
+        bad: 'The fourth wavered over the water where Strand Row was.' },
+      { card: ['One of the five they sold turned up on a farm, calling men in to eat. It is melted into this one.', 'Old metal and new did not mix. There is a hard seam, and it tears if you cut through it.'],
+        good: 'The farm sent a card. They miss their dinner bell.',
+        bad: 'The farmer came. He said it sounded better in the yard.' },
+      { card: ['The one that stayed. This time they took the floor up, and it is on your lathe. Cast 1702, never tuned. You can hear it throb.', 'Edda Marsh is ninety-one and deaf. On Sundays she sits with her back against the tower and counts by it.'] },
+    ],
+    tenor: { ask: 'It will cut like any other bell. Nobody has asked you to.',
+      begun: 'The throb is slowing. There is no pouring this one again.',
+      gone: 'Still. A clear, plain note.' },
+    edda: { kept: 'Edda Marsh had her back against the wall. She counted every row.',
+      cut: 'Edda Marsh put her hand flat on the wall and waited. After a while she watched the ropes instead.',
+      part: 'Edda Marsh lost count, found it, and lost it again. The tenor keeps a different time now.' },
+    rings: { 1: ['With the old bell', 'Yours strikes first, the tenor last. Pull when the hand crosses your mark. The tenor throbs once for every place, so count by it.'],
+      2: ['Two bells, two hands', 'Left hand the treble, right hand the second. Halfway through they change places.'],
+      3: ['Hunting on three', 'You have the second and the third. Every bell moves a place each row, so follow your marks and not your habit.'],
+      4: ['Hunting on four', 'You have the treble and the fourth, the outside pair. They cross in the middle.'],
+      6: ['All six', 'Two at a time, until you have rung every one. People have come out to listen.'] },
+    count: ['Look to.', 'Treble’s going.', 'She’s gone.'],
+    struck: m => m >= 90 ? 'Clean striking.' : m >= 72 ? 'Good. A ringer would let you back in the tower.' : m >= 45 ? 'Uneven, but it is ringing.' : 'The gulls left.',
+  };
+})(typeof globalThis !== 'undefined' ? globalThis : window);

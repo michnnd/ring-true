@@ -1,0 +1,9 @@
+// Shared helpers: a tiny static server and a silent headless browser.
+import http from 'node:http'; import fs from 'node:fs'; import path from 'node:path'; import { fileURLToPath } from 'node:url'; import { createRequire } from 'node:module';
+export const HOME = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.png': 'image/png', '.mp4': 'video/mp4' };
+/* serves the game from a sub-folder, as GitHub Pages does */
+export const serve = () => new Promise(ok => { const s = http.createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (!u.startsWith('/sub/ring-true/')) { r.writeHead(404); return r.end(); } u = u.slice(15) || 'index.html'; const f = path.join(HOME, u); if (!f.startsWith(HOME) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': TYPES[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(r); }).listen(0, '127.0.0.1', () => ok({ url: `http://127.0.0.1:${s.address().port}/sub/ring-true/`, close: () => s.close() })); });
+/* playwright: installed here, or pointed to with PLAYWRIGHT_DIR (a node_modules folder) */
+export async function browser() { const req = createRequire(process.env.PLAYWRIGHT_DIR ? path.join(process.env.PLAYWRIGHT_DIR, 'x.js') : import.meta.url); const { chromium } = req('playwright'); return chromium.launch({ headless: true, args: ['--mute-audio'] }); }
+export const watch = page => { const bad = []; page.on('console', m => { if (['error', 'warning'].includes(m.type())) bad.push(m.type() + ': ' + m.text()); }); page.on('pageerror', e => bad.push('page: ' + e.message + (e.stack || '').split('\n')[1])); page.on('requestfailed', r => bad.push('request: ' + r.url())); page.on('request', r => { if (!/^(http:\/\/127\.0\.0\.1|data:|blob:)/.test(r.url())) bad.push('outside: ' + r.url()); }); return bad; };

@@ -1,0 +1,17 @@
+five notes, wanted and found in the film:
+  prime      411.7    411.7
+  quint      617.5    617.8
+  hum        205.8    205.8
+  tierce     494.0    494.0
+  nominal    823.3    823.3
+the lip alone 830.5: 830.5   the guide alone 823.3: 823.3
+both together, throbs a second, 7.16 wanted: 7.17
+  shown 7.16, in the film 7.18 (from 1.8 s of sound)
+  shown 5.48, in the film 5.47 (from 1.8 s of sound)
+  shown 2.27, in the film 2.28 (from 1.8 s of sound)
+  swell of old_poured  shown 0.0 dB, in the film 0.06 dB
+  swell of old_true    shown 0.0 dB, in the film 0.02 dB
+  swell of cmp_poured  shown 6.8 dB, in the film 6.77 dB, throbs 7.16 a second
+  swell of cmp_true    shown 0.0 dB, in the film 0.01 dB
+first bell of the film throbs 7.14 a second
+start of each strike against its time in the script, ms late: 1 1 1 1 1 1 1 1 1 1 1 1 1

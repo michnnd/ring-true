@@ -1,0 +1,60 @@
+# Subtest: on the lathe: the throb in the sound is the throb in the model
+ok 1 - on the lathe: the throb in the sound is the throb in the model
+# bell 1 ring 4: model 7.16 Hz, measured 7.16 Hz
+# bell 1 ring 4: model 3 Hz, measured 3.00 Hz
+# bell 1 ring 4: model 1 Hz, measured 0.99 Hz
+# bell 2 ring 3: model 5.5 Hz, measured 5.50 Hz
+# bell 3 ring 2: model 3.5 Hz, measured 3.50 Hz
+# bell 3 ring 0: model 2.27 Hz, measured 2.27 Hz
+# bell 4 ring 1: model 5.9 Hz, measured 5.90 Hz
+# bell 5 ring 0: model 4.1 Hz, measured 4.10 Hz
+# bell 5 ring 4: model 1.5 Hz, measured 1.50 Hz
+# Subtest: a true ring does not throb
+ok 2 - a true ring does not throb
+# envelope varies by a factor of 1.142 once its decay is removed
+# Subtest: while cutting, the note slides down and the throb slows
+ok 3 - while cutting, the note slides down and the throb slows
+# gaps between dips, ms: 145 150 160 165 170 180 190 205 215 240 270 310 375 545
+# Subtest: hung bells: every partial is where the model puts it
+ok 4 - hung bells: every partial is where the model puts it
+# 35 partials checked, worst error 0.04 cents
+# Subtest: the hung tenor swells once per blow, in step with its own stroke; a cut tenor does not
+ok 5 - the hung tenor swells once per blow, in step with its own stroke; a cut tenor does not
+# throb 2.78 Hz, one blow is 2.78 Hz; swells at 0.33 0.68 1.04 1.41 1.77 2.13 s; cut tenor ripple x1.26
+# Subtest: a flaw in one bell beats against its neighbour in the tower
+ok 6 - a flaw in one bell beats against its neighbour in the tower
+# treble tierce 4 Hz sharp of the tenor's nominal: 4.04 Hz measured
+# Subtest: strikes start on the sample they were asked for
+ok 7 - strikes start on the sample they were asked for
+# delay through the engine, ms: 6.02 6.02 6.02
+# Subtest: the whole last peal: no clipping, sensible level, worst case included
+ok 8 - the whole last peal: no clipping, sensible level, worst case included
+# tuned: peak -2.6 dBFS, rms -18.4 dB, dc -4.9e-5
+# untuned: peak -2.4 dBFS, rms -18.9 dB, dc -5.2e-5
+# Subtest: even with every bell struck at once the output cannot clip
+ok 9 - even with every bell struck at once the output cannot clip
+# 36 blows in a tenth of a second: peak 0.810
+# Subtest: no clicks when a cut starts, stops, is hushed, changes ring, or the tower is stilled
+ok 10 - no clicks when a cut starts, stops, is hushed, changes ring, or the tower is stilled
+# cutOn: bend at the event 9.2e-4, just before 8.4e-4
+# cutOff: bend at the event 3.9e-3, just before 3.9e-3
+# change: bend at the event 4.8e-3, just before 3.1e-3
+# hush: bend at the event 2.3e-4, just before 2.7e-4
+# still: bend at the event 3.0e-4, just before 2.7e-4
+# Subtest: the last peal builds by at least 8 dB, and ends on the tenor alone
+ok 11 - the last peal builds by at least 8 dB, and ends on the tenor alone
+# each whole pull, dB: -22.7 -22.3 -21.8 -20.9 -20.4 -19.6 -18.8 -17.9 -17.1 -16.0 -15.4 -14.7 -13.9 -13.2 -12.8 -12.4 -12.2 -12.0 -11.8 -11.8
+# Subtest: leaving a bell as poured is plainly heard in the tower
+ok 12 - leaving a bell as poured is plainly heard in the tower
+# bell 1: its worst ring swells by 7.0 dB as poured, 0.0 dB when true
+# bell 2: its worst ring swells by 6.7 dB as poured, 0.0 dB when true
+# bell 3: its worst ring swells by 6.7 dB as poured, 0.0 dB when true
+# bell 4: its worst ring swells by 6.8 dB as poured, 0.1 dB when true
+# bell 5: its worst ring swells by 6.4 dB as poured, 0.0 dB when true
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

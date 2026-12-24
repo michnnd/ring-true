@@ -1,0 +1,45 @@
+# Subtest: guide and bell a known distance apart throb at that rate
+ok 1 - guide and bell a known distance apart throb at that rate
+# Subtest: a true bell has whole-number partials (tierce is the minor third 6:5)
+ok 2 - a true bell has whole-number partials (tierce is the minor third 6:5)
+# Subtest: cutting never raises any partial, at any height, in any bell
+ok 3 - cutting never raises any partial, at any height, in any bell
+# Subtest: a cut lowers its own partial most, and by the amount asked
+ok 4 - a cut lowers its own partial most, and by the amount asked
+# Subtest: starting throbs can be heard as throbs: 2 to 8 a second on every ring that needs work
+ok 5 - starting throbs can be heard as throbs: 2 to 8 a second on every ring that needs work
+# Subtest: every bell can be tuned true by cutting alone (the third after bringing it down)
+ok 6 - every bell can be tuned true by cutting alone (the third after bringing it down)
+# Subtest: bringing a bell down moves the guides, not the bell
+ok 7 - bringing a bell down moves the guides, not the bell
+# Subtest: overshoot brings the throb back and costs marks
+ok 8 - overshoot brings the throb back and costs marks
+# Subtest: an untouched bell scores badly, a tuned one well
+ok 9 - an untouched bell scores badly, a tuned one well
+# Subtest: cutting speed starts light and never exceeds its ceiling
+ok 10 - cutting speed starts light and never exceeds its ceiling
+# Subtest: the tenor throbs once per blow, and can only slow
+ok 11 - the tenor throbs once per blow, and can only slow
+# Subtest: plain hunt: every row is a true change, nobody moves more than one place, home after 2n
+ok 12 - plain hunt: every row is a true change, nobody moves more than one place, home after 2n
+# Subtest: blows are even, with one blow of silence before each whole pull
+ok 13 - blows are even, with one blow of silence before each whole pull
+# Subtest: the last peal gives the player every bell
+ok 14 - the last peal gives the player every bell
+# Subtest: no player hand is ever asked for two blows less than 0.3 s apart
+ok 15 - no player hand is ever asked for two blows less than 0.3 s apart
+# Subtest: judging: a pull belongs to the nearest blow of that hand within reach
+ok 16 - judging: a pull belongs to the nearest blow of that hand within reach
+# Subtest: marks reward precision in order
+ok 17 - marks reward precision in order
+# Subtest: hammering the button does not pay
+ok 18 - hammering the button does not pay
+# Subtest: steady speaker delay is found; loose playing is not mistaken for it
+ok 19 - steady speaker delay is found; loose playing is not mistaken for it
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0

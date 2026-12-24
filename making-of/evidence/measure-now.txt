@@ -1,0 +1,11 @@
+loudness of each whole pull, LUFS (tuned):  -23.0 -22.6 -22.0 -21.4 -20.7 -19.9 -19.2 -18.3 -17.5 -16.7 -15.9 -15.2 -14.3 -13.8 -13.4 -13.1 -12.9 -12.7 -12.3 -12.4 -20.7 -50.6
+loudness of each whole pull, LUFS (poured): -23.9 -23.6 -23.0 -22.2 -21.6 -20.7 -20.0 -19.2 -18.2 -17.3 -16.6 -15.8 -14.9 -14.4 -13.7 -13.4 -13.1 -12.9 -12.6 -12.6 -20.6 -50.6
+last peal, throbbing: as tuned 0.1925, as poured 0.2373, difference 23%
+last peal, roughness: as tuned 0.2275, as poured 0.2340, difference 3%
+last peal, spectrum distance: 0.56 dB
+bell 1 alone: throbbing as tuned 0.0120, as poured 0.1138, difference 850%; roughness as tuned 0.0436, as poured 0.0541, difference 24%
+bell 2 alone: throbbing as tuned 0.0119, as poured 0.1419, difference 1089%; roughness as tuned 0.0922, as poured 0.0880, difference -5%
+bell 3 alone: throbbing as tuned 0.0106, as poured 0.1843, difference 1645%; roughness as tuned 0.0801, as poured 0.0714, difference -11%
+bell 4 alone: throbbing as tuned 0.0107, as poured 0.1109, difference 940%; roughness as tuned 0.1056, as poured 0.0901, difference -15%
+bell 5 alone: throbbing as tuned 0.0096, as poured 0.2437, difference 2449%; roughness as tuned 0.0762, as poured 0.0901, difference 18%
+peak -2.4 dBFS
