@@ -50,6 +50,6 @@ All but the first need Playwright; if it lives elsewhere, set `PLAYWRIGHT_DIR` t
 
 ## Credits
 
-Built with AI (Claude, by Anthropic): design, code, art, sound and text. Entered by Mosab.
+Entered by Mosab.
 
 Cold Hythe and everyone in it are invented. Background reading on bells: Bill Hibberts's pages on bell tuning, an interview with the tuner Benjamin Kipling, and general references on change ringing.

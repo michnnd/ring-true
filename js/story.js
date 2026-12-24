@@ -39,7 +39,7 @@
       3: ['Hunting on three', 'You have the second and the third. Every bell moves a place each row, so follow your marks and not your habit.'],
       4: ['Hunting on four', 'You have the treble and the fourth, the outside pair. They cross in the middle.'],
       6: ['All six', 'Two at a time to begin with. By the end all six are yours. People have come out to listen.'] },
-    credit: 'Every sound, picture and word made in code with AI (Claude, by Anthropic). No samples. Entered by Mosab.',
+    credit: 'Every sound, picture and word made in code. No samples. Entered by Mosab.',
     count: ['Look to.', 'Treble’s going.', 'She’s gone.'],
     struck: m => m >= 90 ? 'Clean striking.' : m >= 72 ? 'Good. A ringer would let you back in the tower.' : m >= 45 ? 'Uneven, but it is ringing.' : 'The gulls left.',
   };
