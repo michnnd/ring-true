@@ -8,7 +8,7 @@
   const STEPS = ['title', 'intro', 't1', 'r1', 'c2', 't2', 'r2', 'c3', 't3', 'r3', 'c4', 't4', 'r4', 'c5', 't5', 'h5', 'c6', 't6', 'r6', 'after', 'end'];
 
   /* ---------------------------------------------------------------- saved */
-  const fresh = () => ({ v: 1, step: 'title', bells: {}, marks: {}, peal: null, returning: false, bench: null, best: 0, lag: 0, vol: 0.9, calm: !!(G.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), num: false });
+  const fresh = () => ({ v: 1, step: 'title', bells: {}, marks: {}, peal: null, returning: false, bench: null, carry: null, best: 0, lag: 0, vol: 0.9, calm: !!(G.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches), num: false });
   let sv = fresh();
   try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.step === 'c1') x.step = 't1'; if (x && x.v === 1 && STEPS.includes(x.step)) sv = Object.assign(sv, x); } catch (e) { /* private window: play without saving */ }
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(sv)); } catch (e) { /* same */ } };
@@ -231,7 +231,7 @@
 
   /* ------------------------------ the tower */
   function ring(n) {
-    const [head, lead] = S.rings[n]; let on = false, done = null, cmp = null, born = wall(), p, t0 = 0, next = 0, tickN = 0, extra = 0, word = { t: '', c: '', k: 0 }, plucks = [], by = {}, tuneOf = {}, cur = [0, 0], turnAt = 0, stopAt = 0, notesBy = [];
+    const [head, lead] = S.rings[n]; let on = false, done = null, cmp = null, born = wall(), lagFound = 0, p, t0 = 0, next = 0, tickN = 0, extra = 0, word = { t: '', c: '', k: 0 }, plucks = [], by = {}, tuneOf = {}, cur = [0, 0], turnAt = 0, stopAt = 0, notesBy = [];
     const who = n === 6 ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4].slice(0, n).concat(6);
     function setUp() { p = RT.score(n); notesBy = []; p.notes.forEach(q => { (notesBy[q.pull] = notesBy[q.pull] || []).push(q); }); extra = 0; next = 0; plucks = []; done = null; for (let i = 1; i <= 6; i++) tuneOf[i] = rough(hungBell(i)); }
     const COUNT = 6; let roomAt = -1;
@@ -241,17 +241,27 @@
       for (let i = 0; i < COUNT; i++) eng.tick(t0 + (pull * 13 - COUNT + i) * RT.BLOW, i % 2 === 0);
       roomAt = -1; if (n === 6) eng.drone(T() + 0.05, [6, 5, 4, 3, 2, 1].map(i => RT.freq(hungBell(i), 2)), RT.dronePoints(t0, pull));
     }
-    function begin() { cmp = null; ready(who); eng.still(T(), 0.08); setUp(); on = true; acts([]); words(head); say(S.count[0]); startAt(0); }
+    const comparing = () => !!cmp && T() < (cmp.until || 0);   /* a stray tap must not cut the comparison short */
+    const hear = poured => { const blows = compare([n], poured); cmp = { blows, until: blows[blows.length - 1].at + 1.6 }; };
+    function begin() { cmp = null; lagFound = 0; ready(who); eng.still(T(), 0.08); setUp(); on = true; acts([]); words(head); say(S.count[0]); startAt(0); }
     const rel = () => heard() - t0;
     function pull(hand, when) {
       if (!on || paused) return; const t = when - t0 - sv.lag, q = RT.match(p.notes, hand, t);
       if (t < stopAt * 13 * RT.BLOW - 0.3) return;
-      if (q) { q.err = t - q.at; q.done = true; const k = RT.stroke(n, q); eng.toll(T(), q.bell, k.gain, k.pan, k.strength); const v = RT.verdict(q.err); word = { t: v === 'true' ? '' : q.err < 0 ? 'early' : 'late', c: v, k: 1 }; plucks.push({ a: D.slotAngle(q.slot), t: heard(), m: 1.5 }); }
+      if (q) { q.err = t - q.at; q.done = true; const k = RT.stroke(n, q); eng.toll(T(), q.bell, k.gain, k.pan, k.strength); const v = RT.verdict(q.err); word = { t: v === 'true' ? '' : q.err < 0 ? 'early' : 'late', c: v, k: 1 }; plucks.push({ a: D.slotAngle(q.slot), t: heard(), m: 1.5 }); if (sv.carry) carried(); }
       else { extra++; const mine = p.notes.filter(x => x.hand >= 0 && (hand < 0 || x.hand === hand)); let near = mine[0]; for (const x of mine) if (Math.abs(x.at - t) < Math.abs(near.at - t)) near = x; if (near) { const k = RT.stroke(n, near); eng.toll(T(), near.bell, 0.4 * k.gain, k.pan, 0.6); } word = { t: 'not yet', c: 'wide', k: 1 }; }
     }
+    const errs = () => p.notes.filter(q => q.hand >= 0 && q.err !== null && q.err !== undefined).map(q => q.err);
+    /* Four pulls are few to judge the speakers by, so the first ringing hands its pulls on, and the next one settles it as soon as eight agree. */
+    function carried() {
+      const all = sv.carry.map(e => e - sv.lag).concat(errs()); if (all.length < 8) return;
+      const L = RT.steadyLag(all); if (L) { sv.lag = Math.min(0.3, sv.lag + L); p.notes.forEach(q => { if (q.hand >= 0 && q.err !== null && q.err !== undefined) q.err -= L; }); lagFound = L; }
+      if (L || all.length >= 14) sv.carry = null;
+    }
     function end() {
-      on = false; const lagNow = RT.steadyLag(p.notes.filter(q => q.hand >= 0 && q.err !== null).map(q => q.err)); let note = '';
+      on = false; const lagNow = RT.steadyLag(errs()); let note = ''; sv.carry = n === 1 && !lagNow ? errs().map(e => e + sv.lag) : null;
       if (lagNow) { sv.lag = Math.min(0.3, sv.lag + lagNow); p.notes.forEach(q => { if (q.err !== null) q.err -= lagNow; }); note = `Your pulls all came ${Math.round(lagNow * 1000)} thousandths late, which is usually the speakers. From now on that is allowed for.`; }
+      else if (lagFound) note = `Your pulls were coming ${Math.round(lagFound * 1000)} thousandths late, which is usually the speakers. That is now allowed for.`;
       const m = RT.strikingMark(p.notes, extra); done = m; sv.marks['r' + n] = m; save();
       if (n === 6) { sv.peal = { notes: p.notes.map(q => [q.bell, q.slot, q.pull, q.hand, q.err === null ? null : Math.round(q.err * 1000) / 1000]), m, tune: tuneOf }; save(); }
       words(S.struck(m.mark), [`On average ${m.ms} thousandths of a second out${m.missed ? `, ${m.missed} missed` : ''}.`].concat(note ? [note] : []).concat(n === 1 ? S.bells[1].card : []));
@@ -260,11 +270,11 @@
     return { kind: 'ring', n, get on() { return on; }, get notes() { return p && p.notes; }, get t0() { return t0; }, get done() { return done; }, rel, get lag() { return sv.lag; }, get extra() { return extra; },
       enter() { setUp(); ready(who); eng.space(T(), 0.2); if (n < 6) cmp = { t: T(), blows: [{ n, at: T() + 0.25 }] }, eng.toll(T() + 0.25, n, 0.85, 0); const b = n < 6 ? sv.bells[n] : null, paras = [lead];
         if (b) { const c = RT.centsOut(b); paras.unshift(`The ${S.names[n].toLowerCase()} is up, ${c < 0.05 ? 'dead true' : cents(c) + ' out'}${b.shift < -1 ? ` and ${cents(-b.shift)} low` : ''}.`); }
-        words(head, paras); say(n === 1 ? (kb() ? 'Click, or press any key, to begin and to pull.' : 'Tap anywhere to begin, and to pull.') : n === 6 ? '' : kb() ? 'F is your left hand, J your right. With a mouse, any click rings the one that is due.' : 'Left side of the screen, right side of the screen.'); acts([[n === 1 ? 'Take the rope' : 'Take the ropes', begin, true]].concat(n < 6 ? [['As poured', () => { cmp = { blows: compare([n], true) }; }], ['As you left it', () => { cmp = { blows: compare([n], false) }; }]] : [])); },
+        words(head, paras); say(n === 1 ? (kb() ? 'Click, or press any key, to begin and to pull.' : 'Tap anywhere to begin, and to pull.') : n === 6 ? '' : kb() ? 'F is your left hand, J your right. With a mouse, any click rings the one that is due.' : 'Left side of the screen, right side of the screen.'); acts([[n === 1 ? 'Take the rope' : 'Take the ropes', begin, true]].concat(n < 6 ? [['As poured', () => hear(true)], ['As you left it', () => hear(false)]] : [])); },
       leave() { on = false; if (eng) { eng.still(T(), n === 6 ? 0.9 : 0.35); eng.space(T(), 0.2); } },
       restart: ['Start this ringing again', () => { eng.still(T()); begin(); }],
-      down(x, y, id, type, ms) { if (!on && !done && wall() - born > 0.4) { begin(); return; } if (on) pull(p.hands === 1 || type === 'mouse' ? -1 : x < disc.cx ? 0 : 1, heardAt(ms)); },
-      key(k, isUp, ms) { if (!isUp && !on && !done && wall() - born > 0.4 && k.length < 6 && (n === 1 || /^[ fj]$/i.test(k))) { begin(); return true; } if (isUp || !on) return; const h = p.hands === 1 || k === ' ' ? -1 : /^(f|a|s|d|ArrowLeft)$/i.test(k) ? 0 : /^(j|k|l|ArrowRight)$/i.test(k) ? 1 : null; if (h === null) return; pull(h, heardAt(ms)); return true; },
+      down(x, y, id, type, ms) { if (!on && !done && wall() - born > 0.4) { if (!comparing()) begin(); return; } if (on) pull(p.hands === 1 || type === 'mouse' ? -1 : x < disc.cx ? 0 : 1, heardAt(ms)); },
+      key(k, isUp, ms) { if (!isUp && !on && !done && wall() - born > 0.4 && !comparing() && k.length < 6 && (n === 1 || /^[ fj]$/i.test(k))) { begin(); return true; } if (isUp || !on) return; const h = p.hands === 1 || k === ' ' ? -1 : /^(f|a|s|d|ArrowLeft)$/i.test(k) ? 0 : /^(j|k|l|ArrowRight)$/i.test(k) ? 1 : null; if (h === null) return; pull(h, heardAt(ms)); return true; },
       halt() { if (on) { eng.still(T()); } }, resume() { if (on) { const at = Math.max(0, Math.min(p.pulls - 1, Math.floor(rel() / (13 * RT.BLOW)))); startAt(Math.max(stopAt, at)); } },
       tick(dt) {
         word.k = Math.max(0, word.k - dt / 0.55); if (!on) return;
