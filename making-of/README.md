@@ -3,7 +3,7 @@
 The film "How to tune a bell you cannot hear" says that the first version of this game passed all 29 of its tests while its main promise was missing. This folder lets you check that.
 
 - `first-version/`: the game on 24 December 2026, before the review's findings were fixed. Serve it from any web server to play it.
-- `evidence/quotes.md`: the words quoted in the film, from the briefs and the review.
+- `evidence/quotes.md`: words quoted in the film, and other passages from the same briefs and reports. Those on screen are marked.
 - `evidence/review-shots/`: some of the reviewer's own screenshots of that first version.
 - `evidence/tests-old-*.txt`: its 29 passing tests. `tests-*.txt`: the 44 of the present game.
 - `evidence/measure-first-version.txt`, `measure-now.txt`: the last peal measured before and after.
@@ -28,4 +28,4 @@ Swell is how much louder and softer the lip's note gets, once its steady fading 
 
 The second needs Playwright. If it lives elsewhere, set `PLAYWRIGHT_DIR` to its `node_modules` folder.
 
-The game, the briefs and the review were made by AI (Claude, by Anthropic). The sound was checked by measurement, not by ear. Commissioned and entered by Mosab.
+The game, the briefs and the review were made by AI. The sound was checked by measurement, not by ear. Commissioned and entered by Mosab.
