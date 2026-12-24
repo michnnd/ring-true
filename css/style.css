@@ -1,0 +1,57 @@
+:root { --ink:#0d0c0a; --gold:#f8e6b4; --mid:#cc8654; --copper:#a84e1e; --text:#eadfc6; --soft:#b3a58a; --u:clamp(17px, 0.58vw + 12.2px, 26px); }
+* { box-sizing:border-box; margin:0; }
+[hidden] { display:none !important; }
+html,body { height:100%; background:var(--ink); color:var(--text); overflow:hidden; overscroll-behavior:none; -webkit-text-size-adjust:100%; }
+body { font:400 var(--u)/1.42 Baskerville,"Baskerville Old Face","Libre Baskerville","Palatino Linotype",Palatino,Georgia,serif; -webkit-font-smoothing:antialiased; -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none; }
+canvas { position:fixed; inset:0; width:100%; height:100%; touch-action:none; outline:none; }
+#ui { position:fixed; inset:0; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; padding:max(20px,env(safe-area-inset-top)) 24px max(22px,env(safe-area-inset-bottom)); }
+#ui button { pointer-events:auto; }
+h1 { font-weight:400; font-size:1.85em; line-height:1.12; color:var(--gold); letter-spacing:-.005em; text-wrap:balance; }
+#body p { margin-top:.55em; text-wrap:pretty; }
+#hint { color:var(--gold); min-height:2.84em; text-wrap:balance; }
+#hint small { display:block; color:var(--soft); font-size:.86em; }
+#acts { display:flex; flex-wrap:wrap; gap:10px; margin-top:12px; min-height:48px; }
+button { font:inherit; color:var(--text); background:rgba(13,12,10,.72); border:1px solid #6d4a30; border-radius:2px; padding:.5em 1.05em; min-height:46px; cursor:pointer; touch-action:manipulation; }
+button:hover { border-color:var(--gold); color:var(--gold); }
+button.main { background:var(--gold); color:#1a130b; border-color:var(--gold); }
+button.main:hover { background:#fff3cf; color:#1a130b; }
+button:focus-visible, input:focus-visible, canvas:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+#menu { position:fixed; top:max(12px,env(safe-area-inset-top)); right:14px; border-color:transparent; background:none; color:var(--soft); }
+/* wide: words on the left, bell on the right */
+body.wide #ui { width:33vw; max-width:620px; min-width:290px; right:auto; padding:0 0 0 5vw; justify-content:center; gap:1.5em; }
+body.wide h1 { font-size:2.35em; }
+body.wide #hint { min-height:4.3em; }
+body.title #ui { justify-content:flex-end; }
+body.title h1 { font-size:clamp(46px,7vw,112px); line-height:1; }
+body.title #hint { min-height:0; color:var(--text); }
+body.title.wide #ui { width:46vw; max-width:none; padding-bottom:7vh; gap:.6em; justify-content:flex-end; }
+body:not(.wide) #body { max-width:34em; }
+body:not(.wide) #ui { padding-right:22px; }
+body:not(.wide) h1 { padding-right:70px; }
+body:not(.wide).pic header { order:2; } body:not(.wide).pic footer { order:3; } body:not(.wide).pic #ui { justify-content:flex-end; gap:12px; } body:not(.wide).pic h1 { padding-right:0; }
+body.pic #hint:empty, body.title #hint:empty { min-height:0; display:none; }
+#sheet { position:fixed; inset:0; background:rgba(6,5,4,.86); display:grid; place-items:center; padding:18px; overflow:auto; }
+#sheet .in { width:min(520px,100%); border:1px solid #6d4a30; background:#14110d; padding:26px 26px 24px; }
+#sheet h2 { font-weight:400; font-size:1.6em; color:var(--gold); margin-bottom:.4em; }
+#sheet label { display:flex; justify-content:space-between; align-items:center; gap:18px; min-height:46px; }
+#sheet label span { display:flex; align-items:center; gap:10px; } #sheet output { color:var(--soft); font-size:.88em; min-width:4em; text-align:right; }
+#sheet .chk { justify-content:flex-start; }
+input[type=range] { accent-color:var(--gold); width:min(190px,38vw); } input[type=checkbox] { accent-color:var(--gold); width:20px; height:20px; }
+.keys { color:var(--soft); font-size:.88em; margin:10px 0 18px; }
+.row { display:flex; flex-wrap:wrap; gap:10px; }
+/* the painted peal board */
+#board { position:fixed; inset:0; overflow:auto; padding:max(26px,env(safe-area-inset-top)) 22px 34px; overscroll-behavior:contain; touch-action:pan-y; pointer-events:none; }
+#board .panel { pointer-events:auto; margin:min(92vw,56vh) auto 0; max-width:640px; background:#14110d; border:1px solid #8a6038; outline:1px solid #4b3220; outline-offset:-7px; padding:30px 26px 28px; }
+#board h1 { text-align:center; letter-spacing:.09em; font-size:1.55em; }
+#board .sub { text-align:center; color:var(--soft); margin:.35em 0 1.1em; text-wrap:balance; }
+#board table { width:100%; border-collapse:collapse; }
+#board td { padding:.2em 0; vertical-align:baseline; border-bottom:1px solid #2e241a; } #board td:nth-child(3){ text-align:right; color:var(--soft); font-size:.9em; white-space:nowrap; } #board td:first-child{ width:1.6em; color:var(--mid); }
+#board td:last-child { text-align:right; width:6.2em; } #board td button { min-height:44px; padding:.1em .3em; font-size:.88em; border-color:transparent; background:none; color:var(--mid); text-decoration:underline; text-underline-offset:3px; text-decoration-color:#6d4a30; }
+#board .marks { display:flex; justify-content:center; gap:2.6em; margin:1.1em 0 .2em; text-align:center; color:var(--soft); font-size:.9em; line-height:1.25; } #board .marks b { display:block; font-weight:400; font-size:2.3em; line-height:1.1; color:var(--gold); }
+#board .row { margin-top:1.3em; } #board .hear { margin-top:1em; justify-content:center; }
+body.wide #board { padding:0 4vw 0 0; display:flex; justify-content:flex-end; align-items:flex-start; } body.wide #board .panel { margin:auto 0; width:min(47vw,680px); max-width:none; font-size:.94em; padding:26px 34px 26px; }
+@media (max-height:760px) and (min-width:900px) { :root { --u:15px; } body.wide #board td button { min-height:32px; } }
+@media (max-height:700px) and (max-width:500px) { :root { --u:15px; } }
+@media (min-width:700px) and (orientation:portrait) { :root { --u:22px; } #ui { padding-left:44px; padding-bottom:44px; } }
+@media (max-height:480px) and (orientation:landscape) { :root { --u:14.5px; } body.wide:not(.title) h1 { font-size:1.7em; } body.wide #ui { gap:.7em; } body.wide #hint { min-height:0; } #body p { margin-top:.35em; } #acts { margin-top:8px; gap:8px; } }
+@media (max-height:900px) and (min-width:900px) { body.wide #board .panel { font-size:clamp(13px,1.95vh,.94em); padding-top:14px; padding-bottom:12px; } body.wide #board td button { min-height:3.9vh; } body.wide #board .row { margin-top:.8em; } body.wide #board .marks { margin-top:.6em; } body.wide #board .keys { margin:8px 0 6px; } body.wide #board .row button { min-height:40px; } }
